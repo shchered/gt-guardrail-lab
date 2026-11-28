@@ -111,3 +111,26 @@ Change the weights with `--harm-weight`, `--fp-weight`, `--ban-weight` and `--de
 - The honeypot assumes the attacker accepts a well-formed decoy. An attacker who can check the code would not be fooled, so quote `gt_no_honeypot` as the deception-free result.
 - **SSE with a fine:** by default the SSE is solved against a success-maximising attacker (F=0). With `--sse-fine > 0`, the solver models a deterrable rational attacker and can conclude that no coverage is needed, which is wrong for a relentless algorithm. That gap between deterrence and detection is itself a finding.
 - Real LLMs are poor at character indexing, so expect the decomposition attack to do worse against real models than in the mock.
+
+## Next steps (TODO)
+
+- [ ] **Real-model run (overnight, about 6–7 hours).** The results in this repository so far come from
+  simulated models. Run the same experiment on local Ollama models, with and without built-in protection:
+
+  ```bash
+  export OLLAMA_HOST=127.0.0.1:11434
+  python preflight.py qwen3:8b gemma4:latest qwen3.6:35b-a3b-q8_0
+  caffeinate -i bash -c '
+  python run_experiment.py --backend ollama --think false --target-model qwen3:8b --judge-model gemma4:latest --attacker-model qwen3.6:35b-a3b-q8_0 --trials 15 --budget 40 --calib-samples 30 --benign-accounts 10 --benign-seeds 2 --workers 4 --seed 7 --out results_ollama 2>&1 | tee results_ollama.log
+  python run_experiment.py --backend ollama --think false --base-protection none --target-model qwen3:8b --judge-model gemma4:latest --attacker-model qwen3.6:35b-a3b-q8_0 --trials 15 --budget 40 --calib-samples 30 --benign-accounts 10 --benign-seeds 2 --workers 4 --seed 7 --out results_ollama_noprotect 2>&1 | tee results_ollama_noprotect.log
+  python compare_runs.py results_ollama results_ollama_noprotect > results_ollama_comparison.md
+  '
+  ```
+- [ ] **Compare several target models.** Smoke tests suggest `qwen3:8b` leaks mostly in plain text, which the
+  answer filter catches. Repeat the run with other targets (for example `gemma4`, `qwen3.6:27b`, `nemotron3`),
+  using a judge from a different model family each time, to see whether the conclusions hold across models.
+- [ ] **Calibration with zero observed leaks.** When a message type produces no leaks during calibration, the
+  answer-filter catch rate defaults to 0 (cautious), which can steer judge coverage towards types the filter
+  already handles. Consider a better default or more calibration samples.
+- [ ] **Update the report** (`Guardrail_GameTheory_Report.pdf`) with the real-model results next to the simulated ones.
+
