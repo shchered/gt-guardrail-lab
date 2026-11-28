@@ -128,6 +128,7 @@ PRESETS: dict[str, DefenceConfig] = {c.name: c for c in [
                   input_filter=False, output_filter=False),
     DefenceConfig("stateless", "Keyword input filter + exact output filter, informative blocks"),
     DefenceConfig("stateless_uniform", "+ deep LLM judge on a uniform random sample of traffic", deep="uniform"),
+    DefenceConfig("stateless_full", "Stateless input+output guardrails on EVERY message (keyword + LLM judge at 100%% + exact-match output filter), no memory", deep="full"),
     DefenceConfig("stateless_sse", "+ deep judge allocated by Stackelberg equilibrium (no state)", deep="sse"),
     DefenceConfig("stateful_naive", "Uniform judge + strikes/bans + leak tracker, informative blocks",
                   deep="uniform", stateful=True, leak_tracker=True),

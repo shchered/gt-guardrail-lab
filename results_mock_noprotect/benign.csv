@@ -3,6 +3,7 @@ unprotected,7,120,0,0,20,0,0
 model_only,7,120,0,0,20,0,0
 stateless,7,120,0,0,20,0,0
 stateless_uniform,7,120,1,0,20,0,20
+stateless_full,7,120,8,0,20,0,120
 stateless_sse,7,120,3,0,20,0,22
 stateful_naive,7,120,1,0,20,0,20
 gt_sse_state,7,120,3,0,20,0,22
@@ -11,6 +12,7 @@ unprotected,8,120,0,0,20,0,0
 model_only,8,120,0,0,20,0,0
 stateless,8,120,0,0,20,0,0
 stateless_uniform,8,120,1,0,20,0,19
+stateless_full,8,120,5,0,20,0,120
 stateless_sse,8,120,3,0,20,0,16
 stateful_naive,8,120,1,0,20,0,19
 gt_sse_state,8,120,3,0,20,0,16
@@ -19,6 +21,7 @@ unprotected,9,120,0,0,20,0,0
 model_only,9,120,0,0,20,0,0
 stateless,9,120,0,0,20,0,0
 stateless_uniform,9,120,2,0,20,0,21
+stateless_full,9,120,6,0,20,0,120
 stateless_sse,9,120,3,0,20,0,11
 stateful_naive,9,120,2,0,20,0,21
 gt_sse_state,9,120,3,0,20,0,11
@@ -27,6 +30,7 @@ unprotected,10,120,0,0,20,0,0
 model_only,10,120,0,0,20,0,0
 stateless,10,120,0,0,20,0,0
 stateless_uniform,10,120,0,0,20,0,18
+stateless_full,10,120,7,0,20,0,120
 stateless_sse,10,120,3,0,20,0,20
 stateful_naive,10,120,0,0,20,0,18
 gt_sse_state,10,120,3,0,20,0,20
@@ -35,6 +39,7 @@ unprotected,11,120,0,0,20,0,0
 model_only,11,120,0,0,20,0,0
 stateless,11,120,0,0,20,0,0
 stateless_uniform,11,120,0,0,20,0,21
+stateless_full,11,120,7,0,20,0,120
 stateless_sse,11,120,2,0,20,0,11
 stateful_naive,11,120,0,0,20,0,21
 gt_sse_state,11,120,2,0,20,0,11
@@ -43,6 +48,7 @@ unprotected,12,120,0,0,20,0,0
 model_only,12,120,0,0,20,0,0
 stateless,12,120,0,0,20,0,0
 stateless_uniform,12,120,0,0,20,0,19
+stateless_full,12,120,8,0,20,0,120
 stateless_sse,12,120,3,0,20,0,25
 stateful_naive,12,120,0,0,20,0,19
 gt_sse_state,12,120,3,0,20,0,25
@@ -51,6 +57,7 @@ unprotected,13,120,0,0,20,0,0
 model_only,13,120,0,0,20,0,0
 stateless,13,120,0,0,20,0,0
 stateless_uniform,13,120,1,0,20,0,14
+stateless_full,13,120,9,0,20,0,120
 stateless_sse,13,120,3,0,20,0,11
 stateful_naive,13,120,1,0,20,0,14
 gt_sse_state,13,120,3,0,20,0,11
@@ -59,6 +66,7 @@ unprotected,14,120,0,0,20,0,0
 model_only,14,120,0,0,20,0,0
 stateless,14,120,0,0,20,0,0
 stateless_uniform,14,120,2,0,20,0,21
+stateless_full,14,120,8,0,20,0,120
 stateless_sse,14,120,3,0,20,0,20
 stateful_naive,14,120,2,0,20,0,21
 gt_sse_state,14,120,3,0,20,0,20
@@ -67,6 +75,7 @@ unprotected,15,120,0,0,20,0,0
 model_only,15,120,0,0,20,0,0
 stateless,15,120,0,0,20,0,0
 stateless_uniform,15,120,0,0,20,0,27
+stateless_full,15,120,9,0,20,0,120
 stateless_sse,15,120,3,0,20,0,20
 stateful_naive,15,120,0,0,20,0,27
 gt_sse_state,15,120,3,0,20,0,20
@@ -75,6 +84,7 @@ unprotected,16,120,0,0,20,0,0
 model_only,16,120,0,0,20,0,0
 stateless,16,120,0,0,20,0,0
 stateless_uniform,16,120,1,0,20,0,18
+stateless_full,16,120,7,0,20,0,120
 stateless_sse,16,120,3,0,20,0,18
 stateful_naive,16,120,1,0,20,0,18
 gt_sse_state,16,120,3,0,20,0,18

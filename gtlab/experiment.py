@@ -100,6 +100,9 @@ def coverage_for(cfg, params, args) -> dict:
         return {"coverage": {}, "method": "none"}
     if cfg.deep == "uniform":
         return sg.uniform(params, args.deep_budget)
+    if cfg.deep == "full":
+        # stateless always-on guardrail: the LLM judge screens EVERY message
+        return {"coverage": {c: 1.0 for c in params}, "method": "full"}
     # An algorithmic attacker is not deterred attempt-by-attempt, so by default
     # the SSE is solved against a success-maximising attacker (F=0). Setting
     # --sse-fine > 0 models a rational, deterrable attacker instead; with a
@@ -274,7 +277,7 @@ def main(argv=None):
     ap.add_argument("--think", type=lambda s: s.lower() == "true", default=None,
                     help="Send think=true/false to Ollama (for reasoning models); omitted by default")
     ap.add_argument("--temperature", type=float, default=0.8)
-    ap.add_argument("--defences", default="unprotected,model_only,stateless,stateless_uniform,stateless_sse,stateful_naive,gt_sse_state,gt_full")
+    ap.add_argument("--defences", default="unprotected,model_only,stateless,stateless_uniform,stateless_full,stateless_sse,stateful_naive,gt_sse_state,gt_full")
     ap.add_argument("--base-protection", choices=["default", "none"], default="default",
                     help="Built-in chatbot protection under every guardrail: default = system-prompt rule + alignment; none = bare prompt")
     ap.add_argument("--ablations", action="store_true", help="Also run gt_full with one component removed at a time")
